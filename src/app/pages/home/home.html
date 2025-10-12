@@ -1,1 +1,9 @@
-<p>home works!</p>
+<app-chat-container></app-chat-container>
+
+@if (geminiResource.hasValue()) {
+<span>Respuesta Gemini: {{ geminiResource.value() }}</span>
+} @else if (geminiResource.status() === 'loading') {
+<span>Cargando...</span>
+} @else if (geminiResource.error()) {
+<span>Error: {{ geminiResource.error() }}</span>
+}
